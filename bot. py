@@ -1,0 +1,27 @@
+from telegram import Update
+from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
+
+TOKEN = 8518632201:AAGGsriAV4BjVgIBACMhrtIM6UqYlKJcYoM
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "🤖 أهلاً بك!\n"
+        "هذا بوت تنبيهات تداول.\n\n"
+        "الأوامر المتاحة:\n"
+        "/gold - تنبيه ذهب\n"
+        "/btc - تنبيه بيتكوين"
+    )
+
+async def gold(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("🟡 تنبيه الذهب: راقب مناطق الدعم والمقاومة.")
+
+async def btc(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("₿ تنبيه بيتكوين: السوق متذبذب – انتبه للإدارة.")
+
+app = ApplicationBuilder().token(TOKEN).build()
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("gold", gold))
+app.add_handler(CommandHandler("btc", btc))
+
+app.run_polling()
